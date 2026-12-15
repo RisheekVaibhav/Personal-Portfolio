@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Contact | Risheek Vaibhav</title>
+    <meta name="description" content="Get in touch with Risheek Vaibhav.">
+    <script>try { document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light" } catch (e) { }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/effects.css">
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="rough">
+            <feTurbulence baseFrequency=".06" numOctaves="2" seed="4" />
+            <feDisplacementMap in="SourceGraphic" scale="3" />
+        </filter>
+    </svg>
+    <header>
+        <div class="wrap">
+            <nav>
+                <a class="brand" href="index.html"><span class="sm" aria-hidden="true">
+                        <svg class="s" viewBox="0 0 48 48">
+                            <g filter="url(#rough)">
+                                <path d="M24 4c10-1 21 7 20 19s-8 21-21 21S3 35 4 23 14 5 24 4Z" fill="#f5b301" />
+                            </g>
+                            <circle cx="17" cy="21" r="2" fill="#3a2a00" />
+                            <circle cx="31" cy="21" r="2" fill="#3a2a00" />
+                            <path d="M17 29q7 6 14 0" stroke="#3a2a00" fill="none" stroke-width="2.4"
+                                stroke-linecap="round" />
+                        </svg>
+                        <svg class="m" viewBox="0 0 48 48">
+                            <g filter="url(#rough)">
+                                <path d="M24 4c10-1 21 7 20 19s-8 21-21 21S3 35 4 23 14 5 24 4Z" fill="#cdd6ff" />
+                                <circle cx="33" cy="33" r="4" fill="#aab6ee" />
+                                <circle cx="14" cy="34" r="3" fill="#aab6ee" />
+                            </g>
+                            <path d="M12 22q4 3 8 0M28 22q4 3 8 0" stroke="#27305e" fill="none" stroke-width="2.2"
+                                stroke-linecap="round" />
+                            <path d="M19 30q5 3 10 0" stroke="#27305e" fill="none" stroke-width="2.2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>Risheek</a>
+                <a class="pill" href="index.html">← Back to portfolio</a>
+            </nav>
+        </div>
+        <div class="cord" id="cord"><i></i><button class="bulb" id="tg"
+                aria-label="Switch between sun and moon theme"></button></div>
+    </header>
+
+    <main>
+        <div class="wrap">
+            <section class="ct" style="border-top:0;padding-top:90px">
+                <span class="badge"><span class="dot"></span>Open to full-time roles</span>
+                <h1 style="margin-top:18px">Hey there<span class="glyph" aria-hidden="true"></span></h1>
+                <p class="sub" style="margin-top:16px">You can reach out to me here, I’m sure we’ll have a great chat.</p>
+
+                <form class="cform" id="contact-form" action="https://formsubmit.co/me.risheekvaibhav@gmail.com"
+                    method="POST">
+                    <input type="hidden" name="_subject" value="New message from Portfolio">
+                    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                    <div class="row">
+                        <label>
+                            <span>Name</span>
+                            <input type="text" name="name" placeholder="Your name" required>
+                        </label>
+                        <label>
+                            <span>Email (so I can reach back)</span>
+                            <input type="email" name="email" placeholder="you@example.com" required>
+                        </label>
+                    </div>
+                    <label>
+                        <span>Message / query</span>
+                        <textarea name="message" rows="5" placeholder="Write your message here..."
+                            required></textarea>
+                    </label>
+                    <div class="cta">
+                        <button type="submit" class="pill p" id="cf-btn">Send message</button>
+                    </div>
+                    <p class="cf-msg" id="cf-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            © 2026 Risheek Vaibhav
+        </div>
+    </footer>
+
+    <script src="js/theme.js" defer></script>
+    <script src="js/contact.js" defer></script>
+</body>
+
+</html>
