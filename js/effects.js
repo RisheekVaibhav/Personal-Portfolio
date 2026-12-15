@@ -19,7 +19,7 @@ if (lis.length && num && dt) {
     lis[0].classList.add("on");
 }
 
-const navLinks = document.querySelectorAll("nav a.l");
+const navLinks = document.querySelectorAll("nav a.l, .drawer-links a.l");
 const secObserver = new IntersectionObserver((entries) => {
     for (const e of entries) {
         if (!e.isIntersecting) continue;
@@ -43,16 +43,25 @@ if (bug && bc) {
 
     const SPEED = 0.65;
     let b = bounds();
-    let bx = (b.minX + b.maxX) / 2;
-    let by = (b.minY + b.maxY) / 2;
-    const initAngle = Math.random() * Math.PI * 2;
-    let vx = Math.cos(initAngle) * SPEED;
-    let vy = Math.sin(initAngle) * SPEED;
+    let bx = 0;
+    let by = 0;
+    let vx = 0;
+    let vy = 0;
     let squashing = false;
 
     const placeBug = () => {
         const flip = vx < 0 ? " scaleX(-1)" : "";
         bug.style.transform = `translate(${bx.toFixed(1)}px, ${by.toFixed(1)}px)${flip}`;
+    };
+
+    const spawnBug = () => {
+        b = bounds();
+        bx = b.minX + Math.random() * (b.maxX - b.minX);
+        by = b.minY + Math.random() * (b.maxY - b.minY);
+        const a = Math.random() * Math.PI * 2;
+        vx = Math.cos(a) * SPEED;
+        vy = Math.sin(a) * SPEED;
+        placeBug();
     };
 
     const roam = () => {
@@ -80,7 +89,7 @@ if (bug && bc) {
         requestAnimationFrame(roam);
     };
 
-    placeBug();
+    spawnBug();
     requestAnimationFrame(roam);
 
     bug.onclick = () => {
@@ -94,9 +103,48 @@ if (bug && bc) {
         setTimeout(() => {
             squashing = false;
             bug.classList.remove("squashed");
-            const a = Math.random() * Math.PI * 2;
-            vx = Math.cos(a) * SPEED;
-            vy = Math.sin(a) * SPEED;
+            spawnBug();
         }, 380);
     };
+}
+
+const menuBtn = document.getElementById("menu-btn");
+const drawer = document.getElementById("mobile-drawer");
+const drawerClose = document.getElementById("drawer-close");
+const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+if (menuBtn && drawer && drawerBackdrop) {
+    const openDrawer = () => {
+        drawerBackdrop.hidden = false;
+        requestAnimationFrame(() => drawerBackdrop.classList.add("open"));
+        drawer.classList.add("open");
+        drawer.setAttribute("aria-hidden", "false");
+        menuBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+    };
+
+    const closeDrawer = () => {
+        drawer.classList.remove("open");
+        drawerBackdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden", "true");
+        menuBtn.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        setTimeout(() => {
+            if (!drawer.classList.contains("open")) drawerBackdrop.hidden = true;
+        }, 220);
+    };
+
+    menuBtn.onclick = () => (drawer.classList.contains("open") ? closeDrawer() : openDrawer());
+    if (drawerClose) drawerClose.onclick = closeDrawer;
+    drawerBackdrop.onclick = closeDrawer;
+    drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeDrawer));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) {
+            closeDrawer();
+            menuBtn.focus();
+        }
+    });
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 720 && drawer.classList.contains("open")) closeDrawer();
+    });
 }
