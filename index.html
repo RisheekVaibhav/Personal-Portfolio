@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Risheek Vaibhav | Software Developer</title>
     <meta name="description" content="Risheek Vaibhav - Full-stack developer portfolio.">
-    <script>try { document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light" } catch (e) { }</script>
+    <script>try { var t = localStorage.getItem("theme"); document.documentElement.dataset.theme = (t === "dark" || t === "light") ? t : (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light") } catch (e) { }</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -126,9 +126,9 @@
                             <h3>Game QA Engineer</h3>
                             <p class="org">Side PTW, Bengaluru</p>
                             <ul>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Ran regression, smoke, soak
+                                <li>Ran regression, smoke, soak
                                     and destructive tests on PC and console builds.</li>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Logged bugs in Jira with
+                                <li>Logged bugs in Jira with
                                     reproducible steps, and traced defects to their root cause.</li>
                             </ul>
                         </li>
@@ -136,13 +136,13 @@
                             <h3>Web Developer Intern</h3>
                             <p class="org">INFOWIZ, Remote</p>
                             <ul>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Engineered responsive
+                                <li>Engineered responsive
                                     landing
                                     pages for a healthcare client using HTML, CSS, and JavaScript.</li>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Built a secure user
+                                <li>Built a secure user
                                     authentication system using bcrypt for password hashing and server-side validation.
                                 </li>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Developed and documented
+                                <li>Developed and documented
                                     RESTful APIs using Node.js and Express.js to manage data flow.</li>
                             </ul>
                         </li>
@@ -150,10 +150,10 @@
                             <h3>Research &amp; Development Intern</h3>
                             <p class="org">IIT Mandi</p>
                             <ul>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Moved a MERN polyhouse
+                                <li>Moved a MERN polyhouse
                                     monitoring platform to Next.js, fixed its broken Google OAuth, and rebuilt the UI
                                     for a live sensor dashboard on an active testbed.</li>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Built the API endpoints that
+                                <li>Built the API endpoints that
                                     feed it real-time temperature, humidity, soil moisture and dryness data.</li>
                             </ul>
                         </li>
@@ -161,7 +161,7 @@
                             <h3>Web Development Intern</h3>
                             <p class="org">Octanet</p>
                             <ul>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Built an e-commerce site on
+                                <li>Built an e-commerce site on
                                     my own: layout, interactions, authentication and database.</li>
                             </ul>
                         </li>
@@ -169,9 +169,9 @@
                             <h3>B.Tech, Information Technology</h3>
                             <p class="org">Jaypee University of Information Technology, Solan</p>
                             <ul>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1">Data structures, operating
+                                <li>Data structures, operating
                                     systems, networks, databases and cybersecurity.</li>
-                                <li style="all:unset;display:list-item;padding:0;opacity:1;margin-top:6px">CGPA 7.67/10.
+                                <li class="cgpa">CGPA 7.67/10.
                                 </li>
                             </ul>
                         </li>
